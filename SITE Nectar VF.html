@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NECTAR | Primeur d'Exception à Tours</title>
+    
+    <!-- Polices: Playfair Display (Serif/Titres) & Montserrat (Sans-serif/Textes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS pour le style -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration Tailwind avec la PALETTE COMPLETE -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nectar: {
+                            dark: '#1B2623',     /* Vert extrêmement sombre / Anthracite pour les textes */
+                            bordeaux: '#7A2021', /* Le Bordeaux de votre palette pour les accents */
+                            gold: '#C5A059',     /* L'Or de votre palette */
+                            cream: '#FDFBF7',    /* Crème ultra-clair pour le fond principal */
+                            beige: '#F2EBE1',    /* Beige doux pour nuancer les sections (footer, avis) */
+                            border: 'rgba(197, 160, 89, 0.3)' /* Bordure dorée subtile */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widest: '.25em',
+                        ultra: '.4em'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés pour l'ambiance Luxe (Dominante Claire) */
+        body {
+            background-color: #FDFBF7;
+            color: #1B2623;
+            overflow-x: hidden;
+        }
+
+        /* Barre de défilement stylisée */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDFBF7; }
+        ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
+
+        /* Effet de grain subtil en fond (texture papier d'art) */
+        .bg-noise {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.04;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        /* Animations d'apparition */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-nectar-bordeaux selection:text-nectar-cream">
+
+    <div class="bg-noise"></div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed w-full z-40 top-0 border-b border-nectar-border bg-nectar-cream/90 backdrop-blur-md transition-all duration-300 py-3 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            
+            <!-- Menu Gauche (flex-1 force l'équilibre) -->
+            <div class="hidden md:flex flex-1 justify-start space-x-8 text-xs font-sans tracking-widest uppercase text-nectar-dark/80">
+                <a href="#concept" class="hover:text-nectar-bordeaux transition-colors">Le Concept</a>
+                <a href="#engagements" class="hover:text-nectar-bordeaux transition-colors">Engagements</a>
+                <a href="#ethique" class="hover:text-nectar-bordeaux transition-colors">Éthique</a>
+            </div>
+            
+            <!-- LOGO (Parfaitement centré au millimètre) -->
+            <a href="#" class="shrink-0 flex items-center justify-center">
+                <img src="logo.png" alt="NECTAR Primeur d'Exception" class="h-12 md:h-16 object-contain">
+            </a>
+
+            <!-- Menu Droite (flex-1 force l'équilibre) -->
+            <div class="hidden md:flex flex-1 justify-end space-x-8 text-xs font-sans tracking-widest uppercase text-nectar-dark/80 items-center">
+                <a href="#avis" class="hover:text-nectar-bordeaux transition-colors">Avis</a>
+                <a href="#infos" class="border border-nectar-bordeaux px-4 py-2 text-nectar-bordeaux hover:bg-nectar-bordeaux hover:text-nectar-cream transition-all">Nous trouver</a>
+            </div>
+            
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Pleine page) -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="fond_accueil.jpg" alt="Ambiance végétale" class="w-full h-full object-cover opacity-10 mix-blend-multiply filter contrast-125">
+            <div class="absolute inset-0 bg-gradient-to-b from-nectar-cream/50 via-nectar-cream/80 to-nectar-cream"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center mt-12">
+            <div class="w-px h-24 bg-gradient-to-b from-transparent to-nectar-gold mb-8 fade-in-up"></div>
+            
+            <h2 class="text-nectar-bordeaux text-xs md:text-sm font-sans tracking-ultra uppercase mb-6 fade-in-up delay-300 font-semibold">
+                L’excellence du naturel s’invite à Tours
+            </h2>
+            
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif text-nectar-dark leading-tight mb-8 fade-in-up delay-500">
+                Qualité, Fraîcheur,<br><span class="italic text-nectar-gold">Passion.</span>
+            </h1>
+            
+            <a href="#concept" class="mt-8 px-8 py-3 bg-nectar-dark text-nectar-cream font-sans text-xs tracking-widest uppercase hover:bg-nectar-bordeaux transition-all duration-500 fade-in-up delay-500 shadow-xl">
+                Découvrir Nectar
+            </a>
+        </div>
+    </header>
+
+    <!-- SECTION CONCEPT -->
+    <section id="concept" class="py-24 md:py-32 relative bg-nectar-cream">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                
+                <div class="relative p-6 border border-nectar-border bg-white">
+                    <div class="absolute inset-0 bg-nectar-bordeaux/5 transform translate-x-4 translate-y-4 -z-10"></div>
+                    <img src="concept_ecrin.jpg" alt="Coffret d'exception" class="w-full aspect-[4/5] object-cover hover:scale-[1.02] transition-transform duration-700 shadow-lg">
+                </div>
+
+                <div class="flex flex-col justify-center">
+                    <span class="text-nectar-bordeaux font-serif italic text-2xl mb-4">Une expérience unique</span>
+                    <h2 class="text-3xl md:text-5xl font-serif text-nectar-dark leading-snug mb-8">
+                        NECTAR,<br>c'est quoi ?
+                    </h2>
+                    <p class="text-nectar-dark/80 font-sans text-sm leading-relaxed mb-6 font-semibold">
+                        Le 27 mai 2026, un nouveau lieu entièrement dédié à la qualité, à la fraîcheur et à la passion du goût ouvre ses portes au cœur de Tours, à deux pas des Halles.
+                    </p>
+                    <p class="text-nectar-dark/80 font-sans text-sm leading-relaxed mb-6">
+                        Pousser la porte de NECTAR revient à bien plus qu’effectuer de simples courses. Nectar est votre primeur nouvelle génération qui place le naturel au cœur de ses engagements. Il s’agit d’une expérience sensorielle unique, au sein d’un lieu chaleureux où chaque détail est pensé pour mettre à l’honneur le goût.
+                    </p>
+                    <p class="text-nectar-dark/80 font-sans text-sm leading-relaxed mb-8">
+                        En privilégiant des producteurs passionnés et des pratiques responsables, nous sélectionnons chaque jour des fruits et légumes d’exception pour vous offrir le meilleur de la nature, en toute transparence.
+                    </p>
+                    <div class="w-12 h-px bg-nectar-gold"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BANDEAU OUVERTURE -->
+    <section class="border-y border-nectar-border bg-nectar-bordeaux py-12 relative overflow-hidden shadow-inner">
+        <div class="absolute inset-0 bg-nectar-dark/20 mix-blend-multiply"></div>
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10 flex flex-col md:flex-row justify-center items-center gap-4 md:gap-12">
+            <p class="font-sans text-xs tracking-ultra uppercase text-nectar-cream/80">Retrouvez Nectar dès le</p>
+            <p class="font-serif text-3xl md:text-4xl text-nectar-gold">27 MAI 2026</p>
+            <p class="font-sans text-xs tracking-ultra uppercase text-nectar-cream/80">40 Boulevard Béranger</p>
+        </div>
+    </section>
+
+    <!-- SECTION NOS ENGAGEMENTS -->
+    <section id="engagements" class="py-24 md:py-32 bg-nectar-cream">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="text-center mb-20">
+                <span class="text-nectar-bordeaux font-sans text-xs tracking-widest uppercase block mb-3 font-semibold">Notre philosophie</span>
+                <h2 class="text-3xl md:text-5xl font-serif text-nectar-dark mb-6">Nos Engagements</h2>
+                <div class="w-16 h-px bg-nectar-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Engagement 1 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden border border-nectar-border bg-white p-2 mb-6 shadow-sm">
+                        <img src="grille_bio.jpg" alt="Culture biologique" class="w-full h-[400px] object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <div class="text-center px-4">
+                        <h3 class="font-serif text-xl text-nectar-dark mb-3 group-hover:text-nectar-bordeaux transition-colors">100% Biologique</h3>
+                        <p class="font-sans text-sm text-nectar-dark/70 leading-relaxed">Des produits certifiés biologiques pour une alimentation saine, respectueuse de la terre et de votre santé.</p>
+                    </div>
+                </div>
+
+                <!-- Engagement 2 -->
+                <div class="group cursor-pointer md:-translate-y-12">
+                    <div class="overflow-hidden border border-nectar-gold/50 bg-nectar-beige p-2 mb-6 shadow-xl relative">
+                        <img src="grille_qualite.jpg" alt="Produit d'exception" class="w-full h-[400px] object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <div class="text-center px-4">
+                        <h3 class="font-serif text-xl text-nectar-gold mb-3">Qualité & Fraîcheur</h3>
+                        <p class="font-sans text-sm text-nectar-dark/70 leading-relaxed">Des fruits et légumes rigoureusement sélectionnés chaque jour pour leur goût exceptionnel et leurs bienfaits.</p>
+                    </div>
+                </div>
+
+                <!-- Engagement 3 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden border border-nectar-border bg-white p-2 mb-6 shadow-sm relative">
+                        <div class="absolute top-6 left-6 bg-white/95 backdrop-blur px-3 py-2 border border-nectar-gold/30 z-20 shadow-sm">
+                            <p class="font-serif italic text-nectar-bordeaux text-xs">"Passionné depuis 20 ans."</p>
+                            <p class="font-sans text-[9px] uppercase tracking-widest text-nectar-dark mt-1">Marc, Producteur (Provence)</p>
+                        </div>
+                        <img src="grille_producteur.jpg" alt="Artisan Producteur" class="w-full h-[400px] object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <div class="text-center px-4">
+                        <h3 class="font-serif text-xl text-nectar-dark mb-3 group-hover:text-nectar-bordeaux transition-colors">Producteurs Engagés</h3>
+                        <p class="font-sans text-sm text-nectar-dark/70 leading-relaxed">Des partenariats durables avec des producteurs passionnés, pour vous faire découvrir le visage derrière chaque produit.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION : EXOTISME ET ETHIQUE -->
+    <section id="ethique" class="py-24 bg-nectar-beige border-y border-nectar-border">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                
+                <div>
+                    <span class="text-nectar-gold font-sans text-xs tracking-widest uppercase block mb-3 font-semibold">Transparence Absolue</span>
+                    <h2 class="text-3xl md:text-4xl font-serif text-nectar-dark leading-snug mb-6">
+                        L'Exigence au-delà<br>des frontières.
+                    </h2>
+                    <p class="text-nectar-dark/80 font-sans text-sm leading-relaxed mb-6 font-semibold">
+                        L'excellence ne s'arrête pas à nos frontières. Pour nos fruits exotiques, nous appliquons un niveau d'exigence sans compromis.
+                    </p>
+                    <p class="text-nectar-dark/80 font-sans text-sm leading-relaxed mb-6">
+                        Parce que les normes de l'agriculture biologique hors de l'Union Européenne peuvent parfois manquer de rigueur, <strong class="text-nectar-bordeaux">NECTAR impose un double contrôle de qualité rigoureux</strong> sur toutes ses importations. Nous garantissons ainsi un produit 100% sain et irréprochable.
+                    </p>
+                    <p class="text-nectar-dark/80 font-sans text-sm leading-relaxed mb-10">
+                        Cette démarche s'inscrit dans un commerce durable. Nous bâtissons des partenariats de longue durée avec nos producteurs lointains, garantissant une rémunération juste, un respect total de la terre et le développement économique de leurs coopératives.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-8 border-t border-nectar-border pt-8">
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded border border-nectar-dark flex items-center justify-center">
+                                <span class="text-nectar-dark font-sans font-bold text-lg tracking-tighter">AB</span>
+                            </div>
+                            <span class="font-sans text-[10px] uppercase tracking-widest text-nectar-dark/70 font-semibold">Agriculture<br>Biologique</span>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full border border-nectar-dark flex items-center justify-center text-nectar-dark">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                            </div>
+                            <span class="font-sans text-[10px] uppercase tracking-widest text-nectar-dark/70 font-semibold">Commerce<br>Équitable</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="relative p-6 border border-nectar-border bg-white">
+                    <div class="absolute inset-0 bg-nectar-gold/10 transform -translate-x-4 -translate-y-4 -z-10"></div>
+                    <img src="exotique.jpg" alt="Fruits exotiques de qualité" class="w-full aspect-square object-cover shadow-lg filter saturate-110">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION SERVICES -->
+    <section class="py-20 bg-white text-nectar-dark border-b border-nectar-border">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-3xl font-serif text-nectar-bordeaux mb-12">Plus d'options pour vivre mieux</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 divide-y md:divide-y-0 md:divide-x divide-nectar-gold/30">
+                
+                <div class="pt-6 md:pt-0 md:px-8">
+                    <h3 class="font-serif text-xl mb-4 text-nectar-dark">Panier Personnalisé</h3>
+                    <p class="font-sans text-sm text-nectar-dark/70">Recevez le meilleur de la saison, sans effort, grâce à notre système d'abonnement sur-mesure.</p>
+                </div>
+
+                <div class="pt-6 md:pt-0 md:px-8">
+                    <h3 class="font-serif text-xl mb-4 text-nectar-dark">Traçabilité Totale</h3>
+                    <p class="font-sans text-sm text-nectar-dark/70">Découvrez l'origine de chaque produit que vous consommez. Un impact positif, du champ à votre panier.</p>
+                </div>
+
+                <div class="pt-6 md:pt-0 md:px-8">
+                    <h3 class="font-serif text-xl mb-4 text-nectar-dark">Bien-être & Nutrition</h3>
+                    <p class="font-sans text-sm text-nectar-dark/70">Mangez mieux, vivez mieux. Profitez de nos conseils et recettes pour inspirer votre quotidien.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION AVIS CLIENTS -->
+    <section id="avis" class="py-24 bg-nectar-cream">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="w-8 h-8 mx-auto mb-6 flex items-center justify-center border border-nectar-bordeaux rounded-full">
+                <span class="text-nectar-bordeaux text-lg font-serif">"</span>
+            </div>
+            
+            <blockquote class="mb-12">
+                <p class="font-serif text-2xl md:text-3xl text-nectar-dark leading-snug mb-6 italic">
+                    "Des produits d’une qualité exceptionnelle ! On sent la passion et le respect du produit à chaque bouchée."
+                </p>
+                <cite class="font-sans text-xs tracking-widest uppercase text-nectar-gold not-italic font-semibold">— Sophie D.</cite>
+            </blockquote>
+
+            <div class="w-16 h-px bg-nectar-gold/30 mx-auto mb-12"></div>
+
+            <blockquote class="mb-12">
+                <p class="font-serif text-xl md:text-2xl text-nectar-dark/80 leading-snug mb-6 italic">
+                    "Enfin un primeur qui propose du vrai bio, et avec le sourire. Je recommande les yeux fermés !"
+                </p>
+                <cite class="font-sans text-xs tracking-widest uppercase text-nectar-gold not-italic font-semibold">— Marc L.</cite>
+            </blockquote>
+            
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="infos" class="relative border-t border-nectar-border pt-20 pb-10 bg-nectar-beige">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left mb-16">
+                
+                <!-- INTEGRATION DU LOGO ICI -->
+                <div class="flex flex-col items-center md:items-start">
+                    <img src="logo.png" alt="NECTAR" class="h-14 mb-6 object-contain">
+                    <div class="flex space-x-4">
+                        <div class="w-8 h-8 rounded-full border border-nectar-gold/50 flex items-center justify-center text-nectar-gold hover:bg-nectar-bordeaux hover:text-nectar-cream transition-colors cursor-pointer">In</div>
+                        <div class="w-8 h-8 rounded-full border border-nectar-gold/50 flex items-center justify-center text-nectar-gold hover:bg-nectar-bordeaux hover:text-nectar-cream transition-colors cursor-pointer">Fb</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-center">
+                    <h3 class="font-serif text-lg text-nectar-dark mb-6">La Boutique</h3>
+                    <p class="font-sans text-sm text-nectar-dark/80 leading-loose text-center">
+                        40 Boulevard Béranger<br>
+                        37000 Tours<br>
+                        <span class="text-xs uppercase tracking-widest mt-2 block text-nectar-gold font-semibold">Dès le 27 Mai 2026</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end">
+                    <h3 class="font-serif text-lg text-nectar-dark mb-6">Contact</h3>
+                    <p class="font-sans text-sm text-nectar-dark/80 leading-loose text-center md:text-right">
+                        01 85 67 67 93<br>
+                        nectar@primeur.com<br>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="border-t border-nectar-border pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="font-sans text-[10px] tracking-widest uppercase text-nectar-dark/50">
+                    &copy; 2026 NECTAR Tours. Tous droits réservés.
+                </p>
+                <p class="font-sans text-[10px] tracking-widest uppercase text-nectar-dark/50 mt-4 md:mt-0 font-semibold">
+                    Qualité • Fraîcheur • Passion
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
